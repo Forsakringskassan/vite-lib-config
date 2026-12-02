@@ -112,7 +112,7 @@
     "@forsakringskassan/eslint-config-vitest": "15.14.1",
     "@forsakringskassan/eslint-config-vue": "15.14.3",
     "@forsakringskassan/prettier-config": "3.7.15",
-    "@forsakringskassan/vitest-config": "5.1.0",
+    "@forsakringskassan/vitest-config": "5.2.0",
     "@html-validate/release-scripts": "7.6.22",
     "@types/babel__core": "7.20.5",
     "@types/is-ci": "3.0.4",
