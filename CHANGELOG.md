@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [6.0.5](https://github.com/Forsakringskassan/vite-lib-config/compare/v6.0.4...v6.0.5) (2026-12-06)
+
+### Bug Fixes
+
+* **deps:** update dependency @vitejs/plugin-vue to v6.1.1 ([#185](https://github.com/Forsakringskassan/vite-lib-config/issues/185)) ([0c74f5c](https://github.com/Forsakringskassan/vite-lib-config/commit/0c74f5ca51d221fe784079f343bb6769bda5252b))
+
 ## [6.0.4](https://github.com/Forsakringskassan/vite-lib-config/compare/v6.0.3...v6.0.4) (2026-12-05)
 
 ### Bug Fixes
