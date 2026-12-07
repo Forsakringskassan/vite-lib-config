@@ -7,7 +7,6 @@ import {
     defineConfig as viteDefineConfig,
 } from "vite";
 import { vitePlugin as apimockPlugin } from "@forsakringskassan/apimock-express";
-import uFuzzy from "@leeoniya/ufuzzy";
 import vue3plugin, {
     type Options as Vue3PluginOptions,
 } from "@vitejs/plugin-vue";
@@ -25,6 +24,7 @@ import {
     detectVueMajor,
     getExamples,
     lookupFile,
+    matchExamples,
     prettyList,
     readJsonFile,
 } from "./utils";
@@ -106,15 +106,11 @@ async function findEntrypoint(
         return defaultEntrypoint;
     }
 
-    const uf = new uFuzzy({ intraIns: Infinity });
     const files = await Array.fromAsync(getExamples(rootDir));
-    const idxs = uf.filter(files, pattern);
-    if (!idxs || idxs.length === 0) {
+    const matches = matchExamples(rootDir, files, pattern);
+    if (matches.length === 0) {
         throw new Error(`No files matching "${pattern}"`);
     }
-    const info = uf.info(idxs, files, pattern);
-    const order = uf.sort(info, files, pattern);
-    const matches = order.map((it) => files[info.idx[it]]);
 
     if (matches.length > 1) {
         console.error(
