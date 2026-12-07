@@ -1,5 +1,4 @@
 import { existsSync } from "node:fs";
-import fs from "node:fs/promises";
 import path from "node:path";
 import {
     type Plugin,
@@ -22,7 +21,13 @@ import {
     indexHtmlPlugin,
     packageJsonPlugin,
 } from "./plugins";
-import { detectVueMajor, lookupFile, prettyList, readJsonFile } from "./utils";
+import {
+    detectVueMajor,
+    getExamples,
+    lookupFile,
+    prettyList,
+    readJsonFile,
+} from "./utils";
 
 export { type FKConfig } from "./fk-config";
 export {
@@ -89,21 +94,6 @@ export function vuePlugin(config?: Record<string, unknown>): Plugin {
             throw new Error("Vue 2 is no longer supported");
         case 3:
             return vue3plugin(resolvedConfig);
-    }
-}
-
-async function* getExamples(rootDir: string): AsyncGenerator<string, void> {
-    const iterator = fs.glob("**/{examples,docs,tests}/**/*.vue", {
-        cwd: rootDir,
-        exclude: ["node_modules/**"],
-        withFileTypes: true,
-    });
-    for await (const dirent of iterator) {
-        if (!dirent.isFile()) {
-            continue;
-        }
-        const filePath = path.join(dirent.parentPath, dirent.name);
-        yield filePath.replaceAll("\\", "/");
     }
 }
 
