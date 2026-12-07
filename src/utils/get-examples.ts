@@ -14,7 +14,7 @@ export async function* getExamples(
 ): AsyncGenerator<string, void> {
     const iterator = fs.glob("**/{examples,docs,tests}/**/*.vue", {
         cwd: rootDir,
-        exclude: ["node_modules/**", "dist/**", "temp/**"],
+        exclude: ["**/node_modules/**", "dist/**", "temp/**"],
         withFileTypes: true,
     });
     for await (const dirent of iterator) {

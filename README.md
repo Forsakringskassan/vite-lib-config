@@ -161,11 +161,18 @@ When running in dev mode an optional filename (or part of filename) can be given
 vite -- MyAwesomeExample
 ```
 
-would search for `.vue` files matching the given pattern (fuzzy) in these folders:
+would search for `.vue` files matching the given pattern in these folders:
 
 - `**/docs`
 - `**/examples`
-- `**/test`
+- `**/tests`
+
+The pattern is matched as follows:
+
+1. Exact match: the pattern is the full path or the trailing part of the path (e.g. the filename), with or without `.vue`.
+2. Fuzzy match: if there is no exact match the pattern is fuzzy matched against the full path.
+
+If several files match a warning is shown and the first one is used.
 
 ### Appending Plugins
 
