@@ -15,7 +15,7 @@ interface TemplateData {
     [key: string]: string | undefined;
 }
 
-const rootDir = process.env.ROOT_DIR ?? path.resolve(__dirname, "..");
+const rootDir = process.env.ROOT_DIR ?? path.resolve(import.meta.dirname, "..");
 const templateFile = path.join(rootDir, "assets/index.html");
 const VIRTUAL_ENTRYPOINT = "index.html";
 

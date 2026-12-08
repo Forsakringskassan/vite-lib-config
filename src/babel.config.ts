@@ -1,4 +1,7 @@
+import { createRequire } from "node:module";
 import { type TransformOptions } from "@babel/core";
+
+const require = createRequire(import.meta.url);
 
 function babelPreset(): TransformOptions {
     return {
@@ -15,4 +18,4 @@ function babelPreset(): TransformOptions {
     };
 }
 
-export = babelPreset;
+export default babelPreset;
