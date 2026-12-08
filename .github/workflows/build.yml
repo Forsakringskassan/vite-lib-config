@@ -28,7 +28,7 @@ jobs:
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                vite-version: [5.x, 6.x, 7.x, 8.x]
+                vite-version: [7.x, 8.x]
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             - name: Use Node.js 24.x
@@ -39,7 +39,7 @@ jobs:
               run: npm ci
             - name: Build
               run: npm run --if-present build
-            - name: Downgrade esbuild # older vite versions require esbuild 0.27
+            - name: Downgrade esbuild # vite 8.0.0 has a peer dependency on esbuild ^0.27
               run: npm install esbuild@0.27
             - name: Install Vite ${{ matrix.vite-version }}
               run: npm install --no-save $(npx -y npm-min-peer vite --major ${{ matrix.vite-version }} --with-name)
