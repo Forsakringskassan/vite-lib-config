@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [7.0.0](https://github.com/Forsakringskassan/vite-lib-config/compare/v6.0.5...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* The package no longer ships any CommonJS builds, the `require`
+export conditions have been replaced with `default`. CommonJS consumers must use
+a Node.js version with `require(esm)` support (already required by
+`engines.node`). The babel preset is now an ES module with a default export.
+* **deps:** The minimum supported TypeScript version is 5.8.
+* **deps:** Vite 5 and 6 are no longer supported, the minimum supported
+version is Vite 7.
+
+### Features
+
+* **deps:** drop support for vite 5 and 6 ([49efe44](https://github.com/Forsakringskassan/vite-lib-config/commit/49efe449b80e57ecc2e2d58d5ee426d2dc9e08d8))
+* **deps:** require @babel/core 7.25.7 or later ([e9aa0c7](https://github.com/Forsakringskassan/vite-lib-config/commit/e9aa0c7779171ec3adef3ecde7e9f151108edbdc))
+* **deps:** require typescript 5.8 or later ([c2b125f](https://github.com/Forsakringskassan/vite-lib-config/commit/c2b125fff09149a0c65ecd6404de6473843c3878))
+* **deps:** support nodejs 26 ([e3fbea6](https://github.com/Forsakringskassan/vite-lib-config/commit/e3fbea644144bea143e51cba0676662fba020b3e))
+* ship package as esm only ([7636aa5](https://github.com/Forsakringskassan/vite-lib-config/commit/7636aa522d7d7d3d11c93dd0dd531b08a432d1eb))
+
 ## [6.0.5](https://github.com/Forsakringskassan/vite-lib-config/compare/v6.0.4...v6.0.5) (2026-12-06)
 
 ### Bug Fixes
