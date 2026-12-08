@@ -347,6 +347,10 @@ async function fkDefineConfig(
     const external =
         (build?.rolldownOptions?.external as
             Array<string | RegExp> | undefined) ??
+        /* `rollupOptions` is used by Vite 7 (and deprecated in Vite 8 in favour
+         * of `rolldownOptions`), this fallback can be removed when support for
+         * Vite 7 is dropped (together with migrating `defaultConfig` above to
+         * use `rolldownOptions`) */
         /* eslint-disable-next-line @typescript-eslint/no-deprecated -- for backwards compatibility */
         (build?.rollupOptions?.external as
             Array<string | RegExp> | undefined) ??
