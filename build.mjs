@@ -22,7 +22,8 @@ async function build(options) {
         platform: "node",
         logLevel: "info",
         target: "node22",
-        format: "cjs",
+        format: "esm",
+        outExtension: { ".js": ".mjs" },
         external: [...peerDependencies, ...externalDependencies],
         ...options,
     });
@@ -56,45 +57,20 @@ async function apiExtractor(filename) {
 
 async function run() {
     await build({
-        entryPoints: ["src/babel.config.ts", "src/index.ts"],
-    });
-    await build({
         entryPoints: [
             "src/api-extractor.ts",
+            "src/babel.config.ts",
             "src/build-selectors.ts",
+            "src/index.ts",
+            "src/vite.config.ts",
             "src/write-config.ts",
         ],
-        format: "esm",
-        outExtension: { ".js": ".mjs" },
-    });
-    await build({
-        entryPoints: ["src/vite.config.ts"],
-        format: "cjs",
-        outExtension: { ".js": ".cjs" },
-        define: {
-            "import.meta.url": "__filename",
-            "process.env.ROOT_DIR": "undefined",
-        },
-    });
-    await build({
-        entryPoints: ["src/vite.config.ts"],
-        format: "esm",
-        outExtension: { ".js": ".mjs" },
         define: {
             "process.env.ROOT_DIR": "undefined",
-        },
-        banner: {
-            js: [
-                `import { dirname as $_dirname } from "node:path";`,
-                `import { fileURLToPath as $_fileURLToPath } from "node:url";`,
-                `const __dirname = $_dirname($_fileURLToPath(import.meta.url));`,
-            ].join("\n"),
         },
     });
     await build({
         entryPoints: ["src/cli.ts"],
-        format: "esm",
-        outExtension: { ".js": ".mjs" },
         banner: {
             js: [
                 `import { createRequire } from "node:module";`,
@@ -103,8 +79,8 @@ async function run() {
         },
     });
 
-    /* copy this one as-is instead of running api-extractor as it doesnt handle
-     * "export = ..." and there is very little in this file anyway */
+    /* copy this one as-is instead of running api-extractor as there is very
+     * little in this file anyway */
     fs.copyFileSync("temp/types/babel.config.d.ts", "dist/babel.config.d.ts");
 
     await apiExtractor("api-extractor.vite.json");
