@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [7.0.1](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.0...v7.0.1) (2026-12-09)
+
+### Bug Fixes
+
+* use relative paths for example discovery ([1c643e8](https://github.com/Forsakringskassan/vite-lib-config/commit/1c643e8e310f3b941b8761d1c7299cb937a326d6))
+
 ## [7.0.0](https://github.com/Forsakringskassan/vite-lib-config/compare/v6.0.5...v7.0.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
