@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [7.0.2](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.1...v7.0.2) (2026-12-10)
+
+### Bug Fixes
+
+* find exact matches before fuzzy search ([431412f](https://github.com/Forsakringskassan/vite-lib-config/commit/431412fb7ea664e043b82561d92df6dd11b7bb63))
+
 ## [7.0.1](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.0...v7.0.1) (2026-12-09)
 
 ### Bug Fixes
