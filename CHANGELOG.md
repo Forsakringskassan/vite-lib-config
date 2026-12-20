@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [7.0.4](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.3...v7.0.4) (2026-12-20)
+
+### Bug Fixes
+
+* **deps:** update dependency @microsoft/api-extractor to v7.61.1 ([a38c0d9](https://github.com/Forsakringskassan/vite-lib-config/commit/a38c0d9b183c93531e5ccf9bc91dc25abc601a26))
+
 ## [7.0.3](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.2...v7.0.3) (2026-12-13)
 
 ### Bug Fixes
