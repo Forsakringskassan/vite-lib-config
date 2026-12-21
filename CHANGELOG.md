@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [7.1.0](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.4...v7.1.0) (2026-12-21)
+
+### Features
+
+* **deps:** update dependency detect-indent to v8 ([4482a14](https://github.com/Forsakringskassan/vite-lib-config/commit/4482a14237a5f057a05e8339c04778056dc79613))
+
 ## [7.0.4](https://github.com/Forsakringskassan/vite-lib-config/compare/v7.0.3...v7.0.4) (2026-12-20)
 
 ### Bug Fixes
