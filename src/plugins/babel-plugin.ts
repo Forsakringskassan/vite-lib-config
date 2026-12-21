@@ -1,6 +1,7 @@
 import { type Plugin } from "vite";
 import * as babel from "@babel/core";
 
+const NUL = "\u{0}";
 const filter = /\.(?:js|ts|vue)$/;
 
 /**
@@ -14,7 +15,7 @@ export function babelPlugin(): Plugin {
         async transform(src, id) {
             /* skip transforming rolldown runtime, it prevents functions such as
              * `__commonJSMin` from being added properly to the bundle */
-            if (id === "\u{0}rolldown/runtime.js") {
+            if (id === `${NUL}rolldown/runtime.js`) {
                 return null;
             }
 
